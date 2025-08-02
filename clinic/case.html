@@ -1,0 +1,167 @@
+         <style>
+.container{
+    padding: 16px;
+}
+#h1{
+    color:red;
+    font-size: 25px;
+    text-align: justify;
+    margin-left: 0px;
+}
+#id5{
+	background-color:skyblue;
+	border: 2px solid white;
+}
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+       height: 50vh;
+        overflow: auto;
+        padding-top: 60px;
+        margin:28px;
+        margin-top: 235px;
+        margin-right: 50px;
+        margin-left: 32%;
+
+    }
+   
+    /*style the model content box*/
+    .modal-content {
+        margin: 5% auto 15% auto;
+        border: 1px solid #888;
+    }
+   
+    /*style the close button*/
+    .close {
+        position: absolute;
+        right: 25px;
+        top: 0;
+        color: #000;
+        font-size: 35px;
+        font-weight: bold;
+    }
+     
+    .close:hover,
+    .close:focus {
+        color: red;
+        cursor: pointer;
+    }
+   
+    /* add zoom animation*/
+    .animate {
+        -webkit-animation: animatezoom 0.6s;
+        animation: animatezoom 0.6s
+    }
+     
+    @-webkit-keyframes animatezoom {
+        from {
+            -webkit-transform: scale(0)
+        }
+        to {
+            -webkit-transform: scale(1)
+        }
+    }
+     
+    @keyframes animatezoom {
+        from {
+            transform: scale(0)
+        }
+        to {
+            transform: scale(1)
+        }
+    }
+  
+#butt{
+	background-color: blue;
+	color: white;
+	border: 0;
+	border-radius: 2px;
+	font-size: 20px;
+}
+ 
+   form{
+  background-color:white;
+  min-height: 200px;
+  margin: auto;
+  border: 2px solid white;
+}
+label,#text{
+  width:350px;
+  display: inline-block;
+  margin: 10px;
+  padding: 5px;
+}
+label{
+  margin-top: -10px;
+  text-align: justify;
+  margin-left: -5px;
+
+}
+select,#text2{
+  width: 350px;
+  border: 1px solid teal;
+  border-radius: 2px;
+  padding: 10px;
+}    
+
+</style>
+ 
+<body>
+
+  
+    <button id="button" onclick="document.getElementById('id5').style.display='block'" style="width:auto;">+Add Case</button>
+ 
+    <div id="id5" class="modal">
+
+ 
+            <div>
+                <span onclick="document.getElementById('id5').style.display='none'" class="close" title="Close Modal">&times;</span>
+            <div class="container">
+<h1>Disease|Case Details</h1>
+                 <form method="post" action="processpatient.php">
+                   
+                                        <input type="hidden" name="id" value="7">
+                     <div id="text">
+  <label>Case Name</label>
+  <input type="name" id="text1" name="case" placeholder="Case Name..."  required>
+</div>
+<div id="text">
+  <label>Case Description </label>
+     <textarea rows="8" cols="40" placeholder="Type here your Case Description..." id="text1" style="margin-bottom:-15px;" name="desc" required></textarea>
+</div> 
+<div id="text">
+  <label>Date</label>
+    <input type="date" id="text1" name="date" placeholder="Date..."   required>
+</div> 
+<div style="background-color:skyblue;">
+
+                    <input type="submit" id="button" name="sure" value="Save" title="Click yes to process your appointment request">
+                    <input type="submit" id="button2" onclick="document.getElementById('id5').style.display='none'" title="Your appointment request will not be processed" name="sure" value="Cancel">
+                    <br><br>
+                    </div>
+
+                  
+                </form>
+                
+                
+ 
+                
+            </div>
+        
+    </div>
+</div>
+ 
+    <script>
+        var modal = document.getElementById('id5');
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+         
+    </body>

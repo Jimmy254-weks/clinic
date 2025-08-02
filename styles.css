@@ -1,0 +1,161 @@
+body{
+	height: 100vh;
+	  background-color: skyblue;
+
+}
+.form{
+	width: fit-content;
+	margin-right: auto;
+	margin-left: auto;
+	background-color:white;
+	height: fit-content;
+margin-top: 50px;
+}
+
+#button,#button2{
+width:120px;
+	background-color:blue;
+	color: white;
+	padding: 10px;
+	margin-top: 10px;
+	    border-radius: 2px;
+	    border: 0;
+	    margin-right: 10px;
+	    margin-left: 10px;
+
+
+}
+#textbox{
+		width: 300px;
+	color: black;
+	padding: 10px;
+	margin-top: 10px;
+    border-radius: 2px;
+    margin-right: 10px;
+    margin-left: 10px;
+    border: 1px solid teal;
+
+}
+select{
+	border-radius: 2px;
+    border: 1px solid teal;
+}
+#button:hover{
+	background-color: green;
+	border: 0;
+}
+#button2:hover{
+	background-color:red;
+	border: 0;
+}
+required{
+	color: red;
+}
+#textbox:invalid{
+	color: red;
+}
+#textbox:valid{
+	color: green;
+}
+.header{
+	text-align: center;
+	padding: 10px;
+	width: 100%;
+}
+.navbar{
+	text-align: center;
+	background-color: white;
+	width: 100%;
+	height: fit-content;
+}
+.article{
+	text-align: center;
+	width: 70%;
+	height: 500px;
+	float: left;
+}
+.sidebar{
+	text-align: center;
+	width: 30%;
+	height: 500px;
+	float: left;
+
+}
+.footer{
+	text-align: center;
+	clear: both;
+	padding: 10px;
+	width: 100%;
+}
+ol{
+	display: block;
+	text-decoration: none;
+}
+li,a{
+		display: inline-block;
+	text-decoration: none;
+	font-size: 20px;
+	padding: 5px;
+}
+a:hover{
+	background-color: aqua;
+	text-decoration: none;
+  padding: 15px 26px;
+  position: relative;
+  display: inline-block;
+  border-radius: 2px;
+}
+
+.dropdown {
+ display: inline-block;
+ position: relative;
+
+}
+.dropdown-label {
+ padding: .5em 1.5em;
+ background-color: white;
+
+}
+.dropdown-menu {
+ display: none; 
+ position: absolute;
+ left: 0; 
+ top: 2.1em; 
+ min-width: 100%;
+ background-color:white;
+}
+.dropdown:hover .dropdown-menu { 
+ display: block; 
+} 
+.submenu {
+ padding-left: 0;
+ margin: 0;
+ list-style-type: none;
+}
+
+.submenu > a {
+ display: block;
+ padding: .5em 1.5em;
+ color: #369;
+ text-decoration: none;
+}
+.submenu> a:hover {
+ background-color: #fff;
+}
+.dropdown-label {
+ padding: 0.5em 2em 0.5em 1.5em; 
+
+
+}
+.dropdown-label::after {
+ content: "";
+ position: absolute; 
+ right: 1em; 
+ top: 1em; 
+
+ border-color: black transparent transparent; 
+}
+.dropdown:hover .dropdown-label::after {
+ top: 0.7em;
+ border-color: transparent transparent black; 
+}

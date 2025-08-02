@@ -1,0 +1,258 @@
+/* The sidebar menu */
+.sidebar {
+  height: 100%; /* 100% Full-height */
+  width: 0; /* 0 width - change this with JavaScript */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Stay on top */
+  top: 0;
+  left: 0;
+  overflow-x: hidden; /* Disable horizontal scroll */
+  padding-top: 60px; /* Place content 60px from the top */
+  transition: 0.5s; /* 0.5 second transition effect to slide in the sidebar */
+  background-color:blue;
+}
+
+/* The sidebar links */
+.sidebar a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: white;
+  display: block;
+  transition: 0.3s;
+}
+#pd{
+      margin:10px;
+    }
+
+/* When you mouse over the navigation links, change their color */
+.sidebar a:hover {
+  color: black;
+}
+
+
+/* Position and style the close button (top right corner) */
+.sidebar .closebtn {
+  position: absolute;
+ margin-top: -70px;
+  right: 25px;
+  font-size: 33px;
+  margin-left: 50px;
+ border: 0;
+ color: white;
+ background-color: blue;
+}
+
+/* The button used to open the sidebar */
+.openbtn {
+  font-size: 20px;
+  cursor: pointer;
+  background-color:blue;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  margin-left: 10px;
+  margin-top: 10px;
+}
+
+.openbtn:hover {
+  background-color:black;
+}
+
+/* Style page content - use this if you want to push the page content to the right when you open the side navigation */
+#main {
+  transition: margin-left .5s; /* If you want a transition effect */
+  padding: 20px;
+  height: 700px;
+}
+
+/* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
+@media screen and (max-height: 450px) {
+  .sidebar {padding-top: 15px;}
+  .sidebar a {font-size: 18px;}
+}
+.header{
+  color: white;
+  background-color: blue;
+  height: fit-content;
+}
+img{
+  margin-top: -30px;
+  margin-bottom: 50px;
+  border-radius: 100px;
+}
+
+.footer{
+  clear: both;
+  color: white;
+  background-color: blue;
+  text-align: center;
+  margin: auto;
+  padding: 10px;
+  margin-top: 5px;
+  height: fit-content;
+}
+body{
+  background-color: skyblue;
+  overflow-y: auto;
+  height: 100vh;
+
+  
+  
+}
+.article{
+  background-color: white;
+  overflow-y: auto;
+  border: 2px solid white;
+  height: fit-content;
+
+}
+ol{
+  display: block;
+  text-decoration: none;
+  text-align: center;
+}
+li{
+    display: inline-block;
+  text-decoration: none;
+  font-size: 25px;
+  padding: 5px;
+  width: 200px;
+  text-align: center;
+}
+p,h1,h2,h3,h4,ol,li{
+  text-align: center;
+}
+a{
+  text-decoration: none;
+  padding: 2px;
+  text-align: center;
+
+}
+a:hover{
+  background-color:blue;
+  padding: 10px;
+  color: white;
+}
+.navbar{
+  text-align: center;
+  background-color: white;
+  width: 100%;
+  height: fit-content;
+  margin-top: -15px;
+}
+.notification {
+  text-decoration: none;
+  padding: 5px 5px;
+  position: relative;
+  display: inline-block;
+  border-radius: 2px;
+}
+.notification .badge {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  padding: 5px 5px;
+  border-radius: 50%;
+  background:red;
+  color: white;
+}
+.card{
+  color:teal;
+  width: 300px;
+  display:inline-block;
+  background-color: white;
+margin: 10px;
+  border-radius: 2px;
+  text-align: center;
+  font-size: 12px;
+}
+input{
+  padding: 10px;
+  width:80%;
+  margin:auto;
+}
+.form{
+  border-radius: 2px;
+  width: fit-content;
+  margin-top: 50px;
+  margin-right: auto;
+  margin-left: auto;
+  background-color:teal;
+  height: fit-content;
+  border: 5px solid teal;
+}
+
+#button,#button2{
+width:120px;
+  background-color:blue;
+  color: white;
+  padding: 10px;
+  margin-top: 10px;
+      border-radius: 2px;
+      border: 0;
+      margin-right: 10px;
+      margin-left: 10px;
+      text-align: center;
+}
+#active{
+  background-color: aqua;
+}
+#textbox{
+    width: 300px;
+  color: black;
+  padding: 10px;
+  margin-top: 10px;
+    border-radius: 2px;
+    margin-right: 10px;
+    margin-left: 10px;
+
+}
+#button:hover{
+  background-color: green;
+  border: 0;
+}
+#button2:hover{
+  background-color:red;
+  border: 0;
+}
+required{
+  color: red;
+}
+#textbox:invalid{
+  color: red;
+}
+#textbox:valid{
+  color: green;
+}
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        overflow-x: scroll;
+        
+      }
+      td, th {
+        padding: 10px;
+      }
+      th {
+        background-color: #54585d;
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 13px;
+        border: 1px solid #54585d;
+      }
+      td {
+        color: black;
+        border: 1px solid #dddfe1;
+      }
+      tr {
+        background-color: #f9fafb;
+      }
+      tr:nth-child(odd) {
+        background-color:aquamarine;
+      } 
+      #main{
+        margin-top:-30px;
+      } 
+      
+      

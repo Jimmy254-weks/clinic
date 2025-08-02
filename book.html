@@ -1,0 +1,200 @@
+         <style>
+.container{
+    padding: 16px;
+}
+#h1{
+    color:red;
+    font-size: 25px;
+    text-align: justify;
+    margin-left: 0px;
+}
+#id01{
+  background-color:skyblue;
+  border: 2px solid white;
+}
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        height: 50vh;
+        width: 95.5%;
+        overflow: auto;
+        padding-top: 60px;
+        margin:28px;
+        margin-top: 150px;
+        margin-right: 50px;
+    }
+   
+    /*style the model content box*/
+    .modal-content {
+        margin: 5% auto 15% auto;
+        border: 1px solid #888;
+    }
+   
+    /*style the close button*/
+    .close {
+        position: absolute;
+        right: 25px;
+        top: 0;
+        color: #000;
+        font-size: 35px;
+        font-weight: bold;
+    }
+     
+    .close:hover,
+    .close:focus {
+        color: red;
+        cursor: pointer;
+    }
+   
+    /* add zoom animation*/
+    .animate {
+        -webkit-animation: animatezoom 0.6s;
+        animation: animatezoom 0.6s
+    }
+     
+    @-webkit-keyframes animatezoom {
+        from {
+            -webkit-transform: scale(0)
+        }
+        to {
+            -webkit-transform: scale(1)
+        }
+    }
+     
+    @keyframes animatezoom {
+        from {
+            transform: scale(0)
+        }
+        to {
+            transform: scale(1)
+        }
+    }
+  
+#butt{
+  background-color: blue;
+  color: white;
+  border: 0;
+  border-radius: 2px;
+  font-size: 20px;
+}
+ 
+      form{
+  background-color:white;
+  min-height: 200px;
+  margin: auto;
+  border: 2px solid white;
+}
+label,#text{
+  width:370px;
+  display: inline-block;
+  margin: 10px;
+  padding: 5px;
+}
+label{
+  margin-top: -10px;
+  text-align: justify;
+  margin-left:0;
+
+}
+select,#text1{
+  width: 350px;
+  border: 1px solid teal;
+  border-radius: 2px;
+  padding: 10px;
+}
+
+</style>
+ 
+<body>
+ 
+   
+    <button id="butt" onclick="document.getElementById('id01').style.display='block'" style="width:auto;">Book Appointment</button>
+ 
+    <div id="id01" class="modal">
+
+ 
+            <div>
+                <span onclick="document.getElementById('id01').style.display='none'" class="close" title="Close Modal">&times;</span>
+            <div class="container">
+
+                   <form action="book.php" method="post">
+
+    <h1 style="color:white;text-align: center;margin:auto;background-color: blue;">Patient Details</h1>
+
+  <div id="text">
+    <label>First Name</label>
+      <input type="name" id="text1" name="fn" placeholder="First Name..."  value="<?php echo$firstname?>" autofocus required>
+
+  </div>
+<div id="text">
+  <label>Last Name</label>
+    <input type="name" id="text1" name="ln" placeholder="Last Name.."  value="<?php echo$lastname?>" required>
+</div>
+<div id="text">
+  <label>Email</label>
+  <input type="name" id="text1" name="email" value="<?php echo$_SESSION['email']?>">
+</div>
+<div id="text">
+    <label>Date Of Birth</label>
+      <input type="date"  id="text1" name="dob" required>
+
+  </div>
+<div id="text">
+  <label>Gender</label>
+  <select name="gender" style="padding:10px" required>
+    <option value="">-Select Your Gender-</option>
+                <option>Male</option>
+                <option>Female</option>
+              </select>
+
+</div>
+<div id="text">
+  <label>Mobile Number</label>
+  <input type="number" id="text1" name="mobile" placeholder="Mobile Number..." required>
+</div>
+<div id="text">
+  <label>Location</label>
+  <input type="name" id="text1" name="location" placeholder="Location..." required>
+</div>
+<div id="text">
+  <label>Service</label>
+  <select name="service" style="padding:10px" required>
+    <option value="">-Select Type of service-</option>
+                <option>Consultation</option>
+                <option>Medical Check up</option>
+              </select>
+
+</div>
+<div id="text">
+  <label>Reason</label>
+  <textarea rows="8" cols="40" placeholder="Type here your Appointment Reason..." id="text1" style="margin-bottom:-15px;" name="reason" required></textarea>
+</div>
+<div style="background-color:skyblue;">
+
+  <input type="submit" style="margin-left: 20px;float: left;" id="button" value="Save">
+   <input type="submit" id="button2" onclick="document.getElementById('id01').style.display='none'" title="Your appointment request will not be processed"  value="Cancel">
+<br><br><br>
+</div>
+</form>
+                   
+
+                
+                
+ 
+                
+            </div>
+        
+    </div>
+</div>
+ 
+    <script>
+        var modal = document.getElementById('id01');
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>

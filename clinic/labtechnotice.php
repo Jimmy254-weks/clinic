@@ -1,0 +1,313 @@
+<?php 
+session_start();
+if($_SESSION['role']!="Lab Technician")
+{ 
+header("Location: index.php");
+ exit();
+}
+else{
+	
+}
+
+require("config.php");
+require("conn.php");
+require("check_login.php");
+
+
+
+?>
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" type="text/css" href="sidebar.css">
+
+	<title></title>
+</head>
+<body>
+<div id="mySidebar" class="sidebar">
+   <button class="closebtn" onclick="closeNav()">&times;</button>
+  <center>
+  	<figcaption style="background-color:white;text-align: center;margin-top: -30px"><img src="img/lab.jpg" height="70px" width="70px"  ></figcaption><figure style="margin-top:-50px"><?php echo$_SESSION['role'];?><br><?php echo$_SESSION['email'];?></figure>
+  </center>
+
+
+
+  <p><a href="labtechdashboard.php">My Dashboard</a></p>
+  						<p><a  href="labtech.php">Home</a></p>
+  							  							<p><a href="patientsqueue.php">Attend to Patients</a></p>
+	<p><a href="labdetails.php">Lab Results</a></p>
+		<p><a  href="bill1.php">Bills</a></p>
+	</div>
+
+
+<div id="main">
+ <div class="header">
+ 		  <button class="openbtn"  onclick ="openNav()" onmouseover="closeNav()">&#9776;</button> 
+ 	<center> <img src="img/d.jpg" height="100px" width="100px"></center>
+
+<h1 style="margin-top:-40px;text-align: center;"><?php
+echo$config_pannel2;
+?></h1>
+</div>
+<div class="navbar">
+	
+<ol>
+						
+						<li><a id="active" href="labtechnotice.php" class="notification">
+  <span>Notifications</span>
+  <span class="badge"><?php echo$_SESSION['h'];?></span>
+</a></li>
+													<li><a href="labtechmessage.php">Messages</a></li>
+<li><a  href="labtechprofile.php">My Details</a></li> 
+ <li><a  href="changelabtechpassword.php">Change Password</a></li>
+ <li><a   href="logout.php">Logout</a></li>
+</ol>
+</div>
+<div class="article" style="margin-top:-11px">	
+<?php
+require("processreply.php");
+
+  ?>  
+    <center>  
+
+    <?php      
+
+        // Connect to the database
+
+        $conn = mysqli_connect('localhost', 'root', '');  
+
+        if (! $conn) {  
+
+            die("Connection failed" . mysqli_connect_error());  
+
+            }  
+
+                else {  
+
+            mysqli_select_db($conn, 'myclinic');  
+
+        }       
+
+        // variable to store number of rows per page
+
+        $limit = 1;    
+
+        // update the active page number
+
+        if (isset($_GET["page"])) {    
+
+            $page_number  = $_GET["page"];    
+
+        }    
+
+        else {    
+
+          $page_number=1;    
+
+        }       
+
+        // get the initial page number
+
+        $initial_page = ($page_number-1) * $limit;       
+
+        // get data of selected rows per page 
+
+        $getQuery = "SELECT * FROM messages WHERE  status='Pending' AND receiver='$_SESSION[email]' LIMIT $initial_page, $limit";     
+
+        $result = mysqli_query ($conn, $getQuery);    
+
+    ?>     
+
+    <div class="container">     
+
+      <div style="background-color:skyblue;color: blue;margin: 10px;">   
+
+        <h1 style="color:white;background-color: blue;">Received Messages</h1>    
+
+    <?php     
+
+            while ($row = mysqli_fetch_array($result)) {    
+                  // Table head
+               $_SESSION['em']=$row['sender'];
+                 $_SESSION['id']=$row['message_id'];
+
+            ?>   
+            <style type="text/css">
+              #p,#label{
+                display: inline-block;
+                margin: 5px;
+                color: black;
+                font-weight: bolder;
+                text-align: center;
+              }
+             
+              textarea{
+                margin:auto;
+                border: 1px solid teal;
+              }
+              form{
+                margin: auto;
+              }
+            </style> 
+            <center>
+              <label id="label">Message</label>
+
+                          <p id="p"><?php echo$row['message'] ?></p><br>
+              <label id="label">From</label>
+              <p id="p"><?php echo$row['sender'] ?></p><br>
+                          
+                                        <label id="label">Status</label>
+                         <p id="p"><?php
+
+            $q="SELECT COUNT(*) FROM  loggedin WHERE email='$_SESSION[em]'";
+            $result=mysqli_query($conn,$q);
+            $row=mysqli_fetch_array($result);
+            $total=$row[0];
+            if ($total==0) {
+              echo"Offline Now";
+            }
+            else{
+             
+                            echo "Active Now";
+
+            }
+
+            ?>    </p><br><hr>
+          </center>
+                         <form method="post" action="labtechnotice.php">
+                         <textarea cols="35" rows="5" placeholder="Type your message here.." name="message" autofocus required></textarea><br>
+                         <input type="submit" value="Send" id="button" style="margin-left:-140px"><br>
+                         </form><hr>
+            <?php     
+
+                };    
+
+            ?> 
+            
+
+          </tbody>   
+
+        </table>    
+
+     <div class="Items" style="display: inline-block;">    
+
+      <?php  
+
+        $getQuery = "SELECT COUNT(*) FROM messages WHERE  status='Pending' AND receiver='$_SESSION[email]'";     
+
+        $result = mysqli_query($conn, $getQuery);     
+
+        $row = mysqli_fetch_row($result);     
+
+        $total_rows = $row[0]; 
+        if($total_rows==0){
+        echo"<h1 style=text-align:center;color:red;background-color:white;margin:auto>No Received Message(s) Found</h1><hr><br>";
+
+}
+
+    echo "</br>";            
+
+        // get the required number of pages
+
+        $total_pages = ceil($total_rows / $limit);     
+
+        $pageURL = "";             
+
+        if($page_number>=2){   
+
+            echo "<a href='labtechnotice.php?page=".($page_number-1)."'>  Prev </a>";   
+
+        }                          
+
+        for ($i=1; $i<=$total_pages; $i++) {   
+
+          if ($i == $page_number) {   
+
+              $pageURL .= "<a style=color:white;background-color:black  href='labtechnotice.php?page="  
+
+                                                .$i."'>".$i." </a>";   
+
+          }               
+
+          else  {   
+
+              $pageURL .= "<a href='labtechnotice.php?page=".$i."'>   
+
+                                                ".$i." </a>";     
+
+          }   
+
+        };     
+
+        echo $pageURL;    
+
+        if($page_number<$total_pages){   
+
+            echo "<a href='labtechnotice.php?page=".($page_number+1)."'>  Next </a>";   
+
+        }     
+
+      ?>    
+
+      </div>  
+
+      <input style="width: 50px;" type="number" min="1" max="<?php echo $total_pages?>"   
+
+      placeholder="<?php echo $page_number."/".$total_pages; ?>" required>   
+
+      <button style="background-color:black;color:white;width: 50px;padding:10px;margin-bottom: 50px" onClick="go2Page();">Go</button>    
+
+    </div>   
+
+  </div>  
+
+</center>   
+
+  <script>   
+
+    function go2Page()   
+
+    {   
+
+        var page = document.getElementById("page").value;   
+
+        page = ((page><?php echo $total_pages; ?>)?<?php echo $total_pages; ?>:((page<1)?1:page));   
+
+        window.location.href = 'labtechnotice.php?page='+page;   
+
+    }   
+
+  </script>
+  <p><a href="labtechreplies.php"> View My Chat History</a></p>
+
+
+
+</div>
+
+  <div class="footer">
+	<h1>
+		&copy<?php
+echo$config_copyright;
+?>
+	</h1>
+	
+	
+</div>
+</div>
+<script type="text/javascript">
+/* Set the width of the sidebar to 250px and the left margin of the page content to 250px */
+function openNav() {
+  document.getElementById("mySidebar").style.width = "250px";
+  document.getElementById("main").style.marginLeft = "250px";
+}
+
+/* Set the width of the sidebar to 0 and the left margin of the page content to 0 */
+function closeNav() {
+  document.getElementById("mySidebar").style.width = "0";
+  document.getElementById("main").style.marginLeft = "0";
+}
+</script>
+</body>
+</html>
